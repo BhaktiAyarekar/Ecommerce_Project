@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+}
+
+header {
+    background: #007bff;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+.payment-container {
+    background: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.amount {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.payment-method {
+    margin-bottom: 15px;
+}
+
+.payment-method label {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.payment-box {
+    display: none;
+    margin-top: 10px;
+}
+
+.payment-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.pay-btn {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.pay-btn:hover {
+    background: #218838;
+}
+
+.secure {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Secure Payment</h1>
+</header>
+
+<div class="payment-container">
+    <h2>Complete Your Payment</h2>
+    <div class="amount" id="amountText">Total: ₹0</div>
+
+    <!-- UPI -->
+    <div class="payment-method">
+        <label>
+            <input type="radio" name="method" value="upi"> UPI (Google Pay / PhonePe)
+        </label>
+        <div class="payment-box" id="upiBox">
+            <input type="text" id="upiId" placeholder="example@upi">
+        </div>
+    </div>
+
+    <!-- Card -->
+    <div class="payment-method">
+        <label>
+            <input type="radio" name="method" value="card"> Debit / Credit Card
+        </label>
+        <div class="payment-box" id="cardBox">
+            <input type="text" id="cardNumber" placeholder="Card Number">
+            <input type="text" id="cardName" placeholder="Card Holder Name">
+            <input type="text" id="expiry" placeholder="MM/YY">
+            <input type="password" id="cvv" placeholder="CVV">
+        </div>
+    </div>
+
+    <!-- COD -->
+    <div class="payment-method">
+        <label>
+            <input type="radio" name="method" value="cod"> Cash on Delivery
+        </label>
+    </div>
+
+    <button class="pay-btn" id="payBtn">Pay Now</button>
+
+    <div class="secure">🔒 100% Secure Payment</div>
+</div>
+
+<script>
+const amount = localStorage.getItem("payAmount") || 0;
+document.getElementById("amountText").innerText = `Total: ₹${amount}`;
+
+const methodRadios = document.querySelectorAll("input[name='method']");
+const upiBox = document.getElementById("upiBox");
+const cardBox = document.getElementById("cardBox");
+
+methodRadios.forEach(radio => {
+    radio.addEventListener("change", () => {
+        upiBox.style.display = "none";
+        cardBox.style.display = "none";
+
+        if (radio.value === "upi") upiBox.style.display = "block";
+        if (radio.value === "card") cardBox.style.display = "block";
+    });
+});
+
+document.getElementById("payBtn").addEventListener("click", () => {
+    const method = document.querySelector("input[name='method']:checked");
+    if (!method) {
+        alert("Please select a payment method");
+        return;
+    }
+
+    if (method.value === "upi") {
+        if (!document.getElementById("upiId").value.includes("@")) {
+            alert("Enter valid UPI ID");
+            return;
+        }
+    }
+
+    if (method.value === "card") {
+        if (
+            !document.getElementById("cardNumber").value ||
+            !document.getElementById("cvv").value
+        ) {
+            alert("Enter valid card details");
+            return;
+        }
+    }
+
+    alert("✅ Payment Successful!");
+
+    // Clear order data
+    localStorage.removeItem("currentOrderId");
+    localStorage.removeItem("payAmount");
+
+    // Redirect
+    window.location.href = "order-success.html";
+});
+</script>
+
+</body>
+</html>

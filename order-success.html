@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Successful</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+}
+
+.success-container {
+    max-width: 550px;
+    background: white;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 60px;
+    color: #28a745;
+}
+
+h1 {
+    color: #28a745;
+    margin-top: 10px;
+}
+
+.order-info {
+    margin-top: 20px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.order-info p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.actions {
+    margin-top: 25px;
+}
+
+.actions a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.shop-btn {
+    background: #007bff;
+    color: white;
+}
+
+.orders-btn {
+    background: #28a745;
+    color: white;
+}
+
+.footer-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="success-container">
+    <div class="success-icon">✅</div>
+    <h1>Order Confirmed</h1>
+    <p>Thank you for your purchase! Your order has been placed successfully.</p>
+
+    <div class="order-info">
+        <p><strong>Payment Status:</strong> Paid</p>
+        <p><strong>Delivery:</strong> Expected in 3–5 business days</p>
+    </div>
+
+    <div class="actions">
+        <a href="products.html" class="shop-btn">Continue Shopping</a>
+    </div>
+
+    <div class="footer-note">
+        You will receive order updates via email & SMS.
+    </div>
+</div>
+
+<script>
+const orderId = localStorage.getItem("lastOrderId");
+if(orderId){
+    document.getElementById("orderId").innerText = `#${orderId}`;
+}
+</script>
+
+</body>
+</html>

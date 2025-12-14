@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard</h1>
+    <nav>
+        <a href="products.html">Products</a>
+        <a href="orders.html">Orders</a>
+        <a href="index.html" id="logoutBtn">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Welcome!</h2>
+
+    <div class="cards">
+
+        <!-- Products -->
+        <div class="card">
+            <h3>Products</h3>
+            <p>Browse products and place orders directly.</p>
+            <a href="products.html">
+                <button>View Products</button>
+            </a>
+        </div>
+
+        <!-- Orders -->
+        <div class="card">
+            <h3>Orders</h3>
+            <p>Track your order history and status.</p>
+            <a href="orders.html">
+                <button>View Orders</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("token");
+        alert("Logged out!");
+        window.location.href = "index.html";
+    });
+</script>
+
+</body>
+</html>
